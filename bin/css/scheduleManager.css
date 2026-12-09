@@ -81,7 +81,7 @@ body {
     width: 20%;
 }
 #sideDocker > #sd-bottomBar > #sd-bottomBar-addEntryBtn > .addEntry {
-    background-color: lightgreen;
+    background-color: var(--light-green);
     height: 100%;
     width: 100%;
 }
