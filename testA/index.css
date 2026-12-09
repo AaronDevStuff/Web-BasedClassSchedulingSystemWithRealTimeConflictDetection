@@ -1,0 +1,73 @@
+#main {
+    display: flex;
+    padding: 3rem;
+    
+    gap: 3rem;
+
+    flex-direction: row;
+}
+
+
+.CollectionBox {
+    padding: 1rem;
+
+    height: 80vh;
+    width: 20vw;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: lightgray;
+
+    gap: 0.25rem;
+}
+
+.teacherCard > h3 {
+    margin: 0;
+    text-align: center;
+}
+.teacherCard > p {
+    margin: 0;
+    text-align: center;
+}
+
+
+
+.ScheduleBox {
+    padding: 1rem;
+
+    height: 60vh;
+    width: 70vw;
+
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(19, 1fr);
+
+    background-color: lightblue;
+}
+
+
+
+.teacherCard {
+    border: solid black 1px;
+    cursor: grab;
+
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    -webkit-user-drag: none;
+}
+
+.teacherCard > h4 {
+    margin: 0;
+    text-align: center;
+    background-color: white;
+}
+
+.teacherCard[dragging="true"] {
+    cursor: grabbing;
+}
+
+.SchedGridSubjectName {
+    background-color: lime !important;
+}

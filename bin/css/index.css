@@ -1,0 +1,13 @@
+@import url("/bin/css/boilerplate.css");
+
+body {
+    padding-top: var(--navbarHeightCalculation);
+}
+
+#navbar-placeholder {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}

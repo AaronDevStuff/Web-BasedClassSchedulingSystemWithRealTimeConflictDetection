@@ -1,0 +1,109 @@
+body {
+    display: flex;
+    gap: 0.5rem;
+}
+
+textarea {
+    resize: none;
+}
+
+.addHero {
+    display: flex;
+    background-color: lightblue;
+
+    height: 200px;
+    width: 400px;
+
+    padding: 20px;
+
+    flex-direction: column;
+    gap: 5px;
+
+    border-radius: 1rem;
+}
+
+#addHeroBtn {
+    margin-top: 10px;
+    height: 50px;
+
+    border-radius: 0.5rem;
+}
+
+
+.herolist {
+    display: flex;
+    background-color: lightgray;
+
+    height: 600px;
+    width: 400px;
+
+    padding: 20px;
+
+    border-radius: 1rem;
+
+}
+
+
+
+.heroCard {
+    background-color: white;
+    width: auto;
+    padding: 5px;
+    height: fit-content;
+
+    
+    border-radius: 0.5rem;
+    border: black solid 1px;
+}
+
+#herolistTemplate {
+    display: none;
+}
+
+.herolistName {
+    text-align: center;
+}
+
+
+
+
+
+
+
+
+
+
+
+.startFightBetween {
+    display: flex;
+    flex-direction: column;
+
+    background-color: lightgray;
+
+    height: 200px;
+    width: 400px;
+
+    padding: 20px;
+
+    border-radius: 1rem;
+}
+
+.logs {
+    display: flex;
+    flex-direction: column;
+    background-color: lightgray;
+
+    height: 600px;
+    width: 400px;
+
+    padding: 20px;
+
+    border-radius: 1rem;
+
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.log {
+    font-size: 0.8rem;
+}

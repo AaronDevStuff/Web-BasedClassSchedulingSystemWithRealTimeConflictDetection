@@ -1,0 +1,101 @@
+@import url("/bin/css/boilerplate.css");
+
+body {
+    padding-top: var(--navbarHeightCalculation);
+}
+
+#navbar-placeholder {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+
+#content {
+    display: grid;
+    grid-template-columns: repeat(20,1fr);
+    grid-template-rows: repeat(20,1fr);
+
+    min-height: calc(100vh - var(--navbarHeightCalculation));
+}
+
+
+#topDocker {
+    border: dashed black 2px;
+
+    grid-column: 1 / span 20;
+    grid-row: 1 / span 1;
+
+    padding: 0.1rem;
+}
+
+#sideDocker {
+    border: dashed black 2px;
+
+    grid-column: 1 / span 4;
+    grid-row: 2 / span 14;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 0.5rem;
+}
+
+#mainDocker {
+    border: dashed black 2px;
+
+    grid-column: 5 / span 17;
+    grid-row: 2 / span 14;
+
+    padding: 0.5rem;
+}
+
+
+#bottomDocker {
+    border: dashed black 2px;
+
+    grid-column: 1 / span 20;
+    grid-row: 16 / span 6;
+
+    padding: 0.5rem;
+}
+
+
+#sideDocker > #sd-list {
+    background-color: lightgray;
+    width: 100%;
+    height: 90%;
+}
+
+#sideDocker > #sd-bottomBar {
+    width: 100%;
+    height: 10%;
+
+    display: flex;
+    flex-direction: row;
+}
+
+#sideDocker > #sd-bottomBar > #sd-bottomBar-addEntryBtn {
+    width: 20%;
+}
+#sideDocker > #sd-bottomBar > #sd-bottomBar-addEntryBtn > .addEntry {
+    background-color: lightgreen;
+    height: 100%;
+    width: 100%;
+}
+
+#sideDocker > #sd-bottomBar > #sd-bottomBar-search {
+    width: 80%;
+}
+#sideDocker > #sd-bottomBar > #sd-bottomBar-search > .searchBar-Card1 {
+    height: 100%;
+    width: 100%;
+    resize: none;
+
+    text-align: center;
+    align-content: center;
+
+    font-size: 130%;
+}
