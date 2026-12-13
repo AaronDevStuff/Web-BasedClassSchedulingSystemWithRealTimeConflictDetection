@@ -80,7 +80,7 @@ body {
 #sideDocker > #sd-bottomBar > #sd-bottomBar-addEntryBtn {
     width: 20%;
 }
-#sideDocker > #sd-bottomBar > #sd-bottomBar-addEntryBtn > .addEntry {
+#sideDocker > #sd-bottomBar > #sd-bottomBar-addEntryBtn > .addCardEntry {
     background-color: var(--light-green);
     height: 100%;
     width: 100%;

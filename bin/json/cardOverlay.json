@@ -1,0 +1,51 @@
+{
+  "addTeacher": {
+    "titlebarTitle": "Add Teacher",
+    "title": "Do you want to add a new teacher?",
+    "content": "Note: no initials, it must be a full word. For example, Correct: Gimenez, Aaron, Naredo, incorrect: Gimenez, Aaron, N.\n commas (,) separate which is last, first and middle name. The template must be: correct: Gimenez, Aaron, Naredo, incorrect: Aaron, Naredo, Gimenez",
+
+    "hasTextAreaAndTextPlaceholder": "Teacher Name Here",
+
+    "options": {
+        "btn1": {
+            "type": "button",
+            "text": "Cancel",
+            "dataAction": "close",
+
+            "func": "close",
+            "listener": "click"
+        },
+         "btn2": {
+            "type": "button",
+            "text": "Add",
+            "dataAction": "add",
+            "func": "addTeacher",
+            "listener": "click"
+        }
+    }
+  },
+
+
+"Test1": {
+    "titlebarTitle": "Test1",
+    "title": "This is a debug",
+    "content": "If this appears during release, please contact Aaron.",
+
+    "textAreaContent": "Remove Me",
+    "hasTextAreaAndTextPlaceholder": "Teacher Name Here",
+
+    "options": {
+        "btn1": {
+            "type": "button",
+            "text": "Cancel",
+            "dataAction": "close"
+        },
+         "txtArea": {
+            "type": "textarea",
+            "text": "Add",
+            "placeholder": "text",
+            "dataAction": "add"
+        }
+    }
+  }
+}

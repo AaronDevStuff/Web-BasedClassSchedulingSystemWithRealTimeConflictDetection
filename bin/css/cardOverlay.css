@@ -1,0 +1,158 @@
+@import url('../css/boilerplate.css');
+
+
+.cardOverlay {
+    z-index: 10000;
+
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cardO {
+    background-color: var(--cream);
+    padding: 0;
+    width: min(60vw, 45vw);
+    min-height: 25vh;
+    max-height: 85vh;
+    box-sizing: border-box;
+    border-radius: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+
+
+.cardO-titlebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: calc(0.3 * var(--font-bit-big));
+    padding-left: calc(1.1 * var(--font-bit-big));
+    padding-right: calc(0.4 * var(--font-bit-big));
+
+    flex-shrink: 0;
+}
+
+.cardO-titlebar-title {
+    margin:0;
+    font-size: var(--font-bit-bit-big);
+    font-weight: normal;
+}
+
+.cardO-exitBtn {
+    color: var(--text-color2);
+    background-color: rgba(0,0,0,0);
+    border: none;
+    height: 2rem;
+    aspect-ratio: 1 / 1;
+}
+.cardO-exitBtn:hover {
+    cursor: pointer;
+}
+
+
+.cardO-content {
+    padding: var(--font-bit-big);
+    padding-top: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: calc(1 * var(--font-normal));
+    overflow-y: auto;
+    flex: 1;
+}
+
+
+
+
+
+.cardO-mainContent {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: calc(1 * var(--font-normal));
+}
+
+
+.cardO-title {
+    margin:0;
+    font-size: var(--font-bit-big);
+}
+
+.cardO-textContent {
+
+}
+
+.cardO-textAreaContent {
+    margin:0;
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    resize: none;
+    
+    border-radius: 1rem;
+    
+    padding: calc(0.8 * var(--font-bit-big));
+    font-size: var(--font-normal);
+
+    overflow: hidden;
+}
+
+
+
+
+
+
+.cardO-options {
+    margin:0;
+    display: flex;
+    flex-direction: row;
+    gap: calc(0.5 * var(--font-normal));
+
+    justify-content: space-between;
+    justify-items: center;
+}
+
+
+.cardO-options-buttonContent {
+    margin:0;
+    height: 100%;
+
+    border: solid 2px var(--text-color2);
+
+    border-radius: 0.8rem;
+    padding: calc(0.5 * var(--font-bit-big));
+    font-size: var(--font-normal);
+}
+
+.cardO-options-textAreaContent {
+    margin:0;
+    height: 100%;
+
+    resize: none;
+    border-radius: 0.8rem;
+
+    padding: calc(0.5 * var(--font-bit-big));
+    font-size: var(--font-normal);
+
+
+    overflow: hidden;
+}
+
+.cardO-options-buttonContent:hover {
+    cursor: pointer;
+}
+
+
+

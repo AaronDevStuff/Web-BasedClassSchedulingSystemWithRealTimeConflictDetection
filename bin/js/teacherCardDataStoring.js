@@ -1,0 +1,134 @@
+import { loadData, saveData } from "/bin/js/dataStorage.js";
+
+let currentData
+
+export function extractNameFromId(id, key) {
+    const parts = id.split(key);
+    return [parts[0], parts[1], parts[2]];
+}
+
+export function convertNameToId(fullName, key) {
+    return fullName[0] + key + fullName[1] + key + fullName[2];
+}
+
+export function cleanStr(str, key) {
+    str = str.trim().replace(/\s+/g, " ");
+    const parts = str.split(" ");
+
+    let concatenatedName = "";
+    parts.forEach((element, index) => {
+        if (index === 0) {
+            concatenatedName += element;
+        } else {
+            concatenatedName += key + element;
+        }
+    });
+    return concatenatedName;
+}
+
+
+
+export function removeTeacherData(id) {
+    if (!currentData) {
+        console.log("Attempted to remove entry, data has not been loaded.");
+        return
+    }
+
+    if (!currentData[id]) {
+        console.log("Unable to remove teacher data, the data doesn't exist")
+        return;
+    };
+    delete currentData[id];
+}
+
+export function addTeacherData(id, recomendations) {
+    if (!currentData) {
+        console.log("Attempted to add entry, data has not been loaded.");
+        return
+    }
+
+    let currentTeacherData = {
+        "recomendations": recomendations
+    }
+
+    currentData[id] = currentTeacherData;
+    return currentData[id];
+}
+
+
+
+
+
+
+
+
+function removeTeacherCard(id, container) {
+    const teacherCard = container.querySelector("#" + id);
+    if (!teacherCard) {
+        console.log("Unable to remove teacher card, the card doesn't exist")
+        return;
+    }
+    
+    teacherCard.remove();
+}
+
+function addNewTeacherCard(id, data, container) {
+    if (!currentData) {
+        console.log("Unable to add teacher card, no Data is loaded");
+        return;
+    }
+
+    if (container.querySelector("#" + id)) {
+        removeTeacherCard(id, container)
+    }
+    
+    const teacherCardTemplate = container.querySelector('#teacherCard-template');
+    const newTeacherCard = teacherCardTemplate.cloneNode(true);
+    newTeacherCard.id = id;
+
+    const teacherCardName = newTeacherCard.querySelector(".teacherCard-name");
+    teacherCardName.textContent = convertNameToId(extractNameFromId(id, "-")," ")
+    
+    container.append(newTeacherCard);
+    newTeacherCard.style.display = "flex";
+
+
+    
+    if (!data.recomendations) return newTeacherCard;
+    const dataReco = data.recomendations
+
+    const teacherCardRecomendations = newTeacherCard.querySelector(".teacherCard-recomendations");
+    const teacherCardRecomendationTemplate = teacherCardTemplate.querySelector('#teacherCard-recomendation-template');
+
+    dataReco.forEach((recomendation) => {
+        const newRecomendationCard = teacherCardRecomendationTemplate.cloneNode(true);
+        newRecomendationCard.removeAttribute("id");
+
+        newRecomendationCard.textContent = recomendation;
+
+        teacherCardRecomendations.append(newRecomendationCard)
+        newRecomendationCard.style.display = "flex";
+    })
+
+    return newTeacherCard;
+}
+
+export function removeTeacherCardData(id, container) {
+    removeTeacherCard(id, container)
+    removeTeacherData(id)
+}
+
+export function addTeacherCardData(id, recomendations, container) {
+    let teacherData = addTeacherData(id, recomendations);
+    return addNewTeacherCard(id, teacherData, container);
+}
+
+
+
+export function loadTeacherData() {
+    currentData = loadData();
+};
+
+export function saveTeacherData() {
+    saveData(currentData)
+}

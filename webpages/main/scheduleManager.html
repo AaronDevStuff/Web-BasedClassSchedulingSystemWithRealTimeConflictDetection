@@ -5,11 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
 
-    <script src="/bin/js/navbar.js" defer></script>
     <link rel="stylesheet" href="/bin/css/scheduleManager.css">
+    <link rel="stylesheet" href="/bin/css/navbar.css">
+    <link rel="stylesheet" href="/bin/css/cardOverlay.css">
+    <link rel="stylesheet" href="/bin/css/teacherCardOverlay.css">
+
+    <script src="/bin/js/navbar.js" defer></script>
+    <script type="module" src="/bin/js/cardOverlay.js" defer></script>
+    <script type="module" src="/bin/js/teacherCardOverlay.js" defer></script>
 </head>
+
 <body>
     <div id="navbar-placeholder"></div>
+    <div id="cardOverlay-placeholder"></div>
+
 
     <div id="msg"></div>
 
@@ -18,11 +27,12 @@
         <div id="topDocker"></div>
         <div id="sideDocker">
 
-            <div id="sd-list"></div>
+            <div id="sd-list" class="teacherCardOverlay-placeholder"></div>
+
             <div id="sd-bottomBar">
                 
                 <div id="sd-bottomBar-addEntryBtn">
-                    <button class="addEntry"></button>
+                    <button class="addCardEntry" value="addTeacher"></button>
                 </div>
                 <div id="sd-bottomBar-search">
                     <textarea class="searchBar-Card1" placeholder="Search Teacher"></textarea>

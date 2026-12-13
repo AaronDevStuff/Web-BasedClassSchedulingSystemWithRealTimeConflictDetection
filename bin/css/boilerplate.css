@@ -1,4 +1,3 @@
-/* Light Mode Settings */
 :root {
     --cream: rgb(247, 246, 243);
     
@@ -27,6 +26,9 @@
 
     --dark-blue: rgb(41, 99, 143);
 
+
+    --light-bright-orange: rgb(255, 164, 45);
+
     --bg-color1: var(--cream);
     --bg-color2: var(--light-orange);
     --bg-color3: var(--orange);
@@ -44,7 +46,8 @@
     --highlight2: var(--green);
     --highlight3: var(--purple);
 
-    --itext-color1: rgb(212, 212, 212);
+    --itext-color1: rgb(255, 253, 253);
+    --itext-color2: rgb(212, 212, 212);
 
     --font-normal: 1rem;
     --font-bit-bit-big: 1.25rem;
@@ -112,4 +115,12 @@
     --highlight2: rgb(0,0,0);
     --highlight3: rgb(0,0,0);
 
+}
+
+
+* {
+    font-family: var(--font-family);
+    font-size: var(--font-normal);
+
+    color: var(--text-color1);
 }

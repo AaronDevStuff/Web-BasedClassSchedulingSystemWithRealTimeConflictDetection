@@ -1,26 +1,30 @@
-function initSideNavToggle() {
-    const sideNavBtn = document.getElementById('side-nav-btn');
-    const sideNav = document.getElementById('side-nav');
+function initSideNavToggle(container) {
+  const sideNavBtn = container.querySelector('#side-nav-btn');
+  const sideNav = container.querySelector('#side-nav');
 
-    if (sideNavBtn && sideNav) {
-        sideNavBtn.addEventListener('click', function() {
-            if (sideNav.classList.contains('active')) {
-                sideNav.classList.remove('active');
-            } else {
-                sideNav.classList.add('active');
-            }
-        });
-    }
+  if (!sideNavBtn || !sideNav) return;
+
+  sideNavBtn.addEventListener('click', () => {
+    sideNav.classList.toggle('active');
+  });
 }
 
+async function loadNavbar() {
+  const navbarPlaceholder = document.getElementById('navbar-placeholder');
+  if (!navbarPlaceholder) return;
 
-const navbarPlaceholder = document.getElementById('navbar-placeholder');
+  try {
+    const response = await fetch('/bin/html/navbar.html');
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
 
-fetch('/bin/html/navbar.html')
-  .then(response => response.text())
-  .then(data => {
-     navbarPlaceholder.innerHTML = data;
-
-    initSideNavToggle();
+    const html = await response.text();
+    navbarPlaceholder.innerHTML = html.trim();
+    initSideNavToggle(navbarPlaceholder);
+  } catch (err) {
+    console.error('Failed to load navbar:', err);
   }
-);
+}
+
+loadNavbar();

@@ -1,0 +1,55 @@
+@import url(/bin/css/boilerplate.css);
+/*
+Classes:
+teacherCard
+teacherCard-name
+teacherCard-recomendations
+teacherCard-recomendation
+
+IDs:
+teacherCard-template
+*/
+
+.teacherCard, .teacherCard-name, .teacherCard-recomendation {
+    color: var(--itext-color1);
+}
+
+.teacherCardOverlay {
+    display: flex;
+    flex-direction: column;
+}
+
+.teacherCard {
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--light-bright-orange);
+    padding: calc(0.5 * var(--font-normal));
+
+    border-radius: 0.5rem;
+}
+
+.teacherCard-name {
+    font-size: var(--font-normal);
+    text-align: center;
+    width: 100%;
+}
+
+.teacherCard-recomendations {
+    display: flex;
+    flex-direction: row;
+
+    gap: calc(0.25 * var(--font-normal));
+}
+
+.teacherCard-recomendation {
+    font-size: calc(0.7 * var(--font-normal));
+    font-weight: bold;
+
+    border-radius: 1rem;
+
+    padding: calc(0.25 * var(--font-normal));
+    padding-left: calc(0.35 * var(--font-normal));
+    padding-right: calc(0.35 * var(--font-normal));
+    background-color: var(--blue);
+}
