@@ -24,7 +24,29 @@
         }
     }
   },
+    "DelTeacherData": {
+        "titlebarTitle": "Delete",
+        "title": "Hold up!",
+        "content": "Are you sure you want to delete teacher data? (TEST)",
+        
+        "options": {
+        "btn1": {
+            "type": "button",
+            "text": "Cancel",
+            "dataAction": "close",
 
+            "func": "close",
+            "listener": "click"
+            },
+         "btn2": {
+            "type": "button",
+            "text": "Yes",
+            "dataAction": "Yes",
+            "func": "DelTeacherData",
+            "listener": "click"
+            }
+        }
+    },
 
 "Test1": {
     "titlebarTitle": "Test1",

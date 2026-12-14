@@ -62,7 +62,7 @@ export function addTeacherData(id, recomendations) {
 
 
 
-function removeTeacherCard(id, container) {
+export function removeTeacherCard(id, container) {
     const teacherCard = container.querySelector("#" + id);
     if (!teacherCard) {
         console.log("Unable to remove teacher card, the card doesn't exist")
@@ -72,8 +72,8 @@ function removeTeacherCard(id, container) {
     teacherCard.remove();
 }
 
-function addNewTeacherCard(id, data, container) {
-    if (!currentData) {
+export function addNewTeacherCard(id, data, container) {
+    if (!data) {
         console.log("Unable to add teacher card, no Data is loaded");
         return;
     }
@@ -124,10 +124,29 @@ export function addTeacherCardData(id, recomendations, container) {
 }
 
 
+export function loadAllTeacherCards(teacherDatas, container) {
+    Object.entries(teacherDatas).forEach(([id, data]) => {
+      addNewTeacherCard(id, data, container)
+    })
+}
 
-export function loadTeacherData() {
-    currentData = loadData();
+export function deleteAllTeacherData(container) {
+    console.log("ENTRY: ", currentData)
+    Object.entries(currentData).forEach(([id, data]) => {
+        console.log("AEAEAE:: ", id, data)
+        removeTeacherCardData(id, container)
+    })
+}
+
+
+export async function loadTeacherData() {
+    currentData = await loadData();
+    return currentData
 };
+
+export function getTeacherData() {
+    return currentData
+}
 
 export function saveTeacherData() {
     saveData(currentData)
