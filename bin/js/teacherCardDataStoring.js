@@ -1,10 +1,18 @@
 import {
+    startCardOVerlay
+} from '/bin/js/cardOverlay.js'
+
+import {
     connectDraggingDetection
 } from '/bin/js/dragAndDropSystem.js';
 
 import { loadData, saveData } from "/bin/js/dataStorage.js";
 
 let currentData
+
+const teachersSubKey = "TEACHER_SUBKEY"
+
+
 
 export function extractNameFromId(id, key) {
     const parts = id.split(key);
@@ -102,17 +110,15 @@ export function addNewTeacherCard(id, data, container) {
     const teacherCardRecomendations = newTeacherCard.querySelector(".teacherCard-recomendations");
     const teacherCardRecomendationTemplate = teacherCardTemplate.querySelector('#teacherCard-recomendation-template');
 
-    dataReco.forEach((recomendation) => {
+   Object.values(dataReco || {}).forEach((recomendation) => {
         const newRecomendationCard = teacherCardRecomendationTemplate.cloneNode(true);
         newRecomendationCard.removeAttribute("id");
-
         newRecomendationCard.textContent = recomendation;
-
-        teacherCardRecomendations.append(newRecomendationCard)
+        teacherCardRecomendations.append(newRecomendationCard);
         newRecomendationCard.style.display = "flex";
-    })
+    });
 
-    // delete newTeacherCard.dataset.hasDragPointerDown; If ever something is unable to be dragged, the issue is that maybe something has DragPointerDown even though no listener is active.
+    // delete newTeacherCard.dataset.hasDragPointerDown; :::: If ever something is unable to be dragged, the issue is that maybe something has DragPointerDown even though no listener is active.
     connectDraggingDetection(newTeacherCard);
     return newTeacherCard;
 }
@@ -141,8 +147,44 @@ export function deleteAllTeacherData(container) {
 }
 
 
+
+
+
+export function removeSubData(teacherData, dataType, storeId) {
+    if (!teacherData[dataType]) return;
+    delete teacherData[dataType][storeId];
+}
+
+export function addSubData(teacherData, dataType, storeId, storeValue) {
+    if (teacherData[dataType]) {
+        const subData = teacherData[dataType][storeId];
+        console.log("newData ", subData);
+
+        if (subData) {
+            console.log("has data?")
+            startCardOVerlay('teacherCardConflictDetected')
+            return 2
+        };
+        teacherData[dataType][storeId] = storeValue;
+        return 1;
+    } else {
+        teacherData[dataType] = {[storeId]: storeValue};
+        return 1;
+    }
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
 export async function loadTeacherData() {
-    currentData = await loadData();
+    currentData = await loadData(teachersSubKey, "/data/teacherData.json");
     return currentData
 };
 
@@ -151,5 +193,26 @@ export function getTeacherData() {
 }
 
 export function saveTeacherData() {
-    saveData(currentData)
+    saveData(currentData, teachersSubKey)
 }
+
+
+
+
+export function parseCoordinate(coordString) {
+  const matches = coordString.match(/-?\d+/g);
+
+  if (!matches || matches.length < 4) {
+    return null;
+  }
+  const [xs, x2s, ys, y2s] = matches.map(Number);
+  return { xs, x2s, ys, y2s };
+}
+
+export function newCoordinate(xs, x2s, ys, y2s) {
+    return "schedCell-{"+String(xs)+","+String(x2s)+"}-{"+String(ys)+","+String(y2s)+"}"
+}
+
+
+
+

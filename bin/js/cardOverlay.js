@@ -1,5 +1,9 @@
 import cardOverlayFunctions from './cardOverlayFunctions.js'
 
+let cardOverlay
+let cardOverlayJSON
+
+
   function close(element) {
     element.style.display = 'none';
 
@@ -152,29 +156,29 @@ function editCardOverlay(element, data) {
 }
 
 
+export function startCardOVerlay(data) {
+    if (!cardOverlay) return
+    if (!cardOverlayJSON) return
 
+    if (!cardOverlay || !cardOverlayJSON) return
+    if (!cardOverlayJSON[data]) return
+
+
+    const cardData = cardOverlayJSON[data];
+    editCardOverlay(cardOverlay, cardData);
+}
 
 async function linkBtnToCardOverlay() {
-    const cardOverlay = await loadCardOverlay();
+    cardOverlay = await loadCardOverlay();
 
     const response = await fetch('/bin/json/cardOverlay.json');
-    const cardOverlayJSON = await response.json();
+    cardOverlayJSON = await response.json();
 
     const addCardBtns = document.querySelectorAll('.addCardEntry');
 
     addCardBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-
-            if (!cardOverlay) return
-            if (!cardOverlayJSON) return
-
-
-            if (!cardOverlay || !cardOverlayJSON) return
-            if (!cardOverlayJSON[btn.value]) return
-
-            const cardData = cardOverlayJSON[btn.value];
-        
-            editCardOverlay(cardOverlay, cardData);
+            startCardOVerlay(btn.value);
         })
 
     })

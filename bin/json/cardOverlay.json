@@ -47,6 +47,22 @@
             }
         }
     },
+    "teacherCardConflictDetected": {
+        "titlebarTitle": "Warning",
+        "title": "Conflict Detected!",
+        "content": "There is a conflict in this schedule. Unable to proceed.",
+        
+        "options": {
+        "btn1": {
+            "type": "button",
+            "text": "Close",
+            "dataAction": "close",
+
+            "func": "close",
+            "listener": "click"
+            }
+        }
+    },
 
 "Test1": {
     "titlebarTitle": "Test1",

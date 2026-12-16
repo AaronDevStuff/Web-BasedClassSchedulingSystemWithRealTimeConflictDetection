@@ -5,6 +5,13 @@ import {
 
 
 import {
+  removeSchedDataEntry,
+  saveSchedData,
+  currentSchedId
+} from '/bin/js/schedDataStoring.js';
+
+
+import {
     removeTeacherData,
     addTeacherData,
     removeTeacherCardData,
@@ -17,7 +24,11 @@ import {
     getTeacherData,
     removeTeacherCard,
     addNewTeacherCard,
-    loadAllTeacherCards
+    loadAllTeacherCards,
+    removeSubData,
+    addSubData,
+    parseCoordinate,
+    newCoordinate
 } from '/bin/js/teacherCardDataStoring.js';
 
 async function loadTeacherCardOverlay() {
@@ -53,30 +64,48 @@ async function bindloadTeacherCardOverlay() {
     const teacherCardOverlayPlaceholder = await loadTeacherCardOverlay();
     const currentData = await loadTeacherData();
 
-    console.log(currentData)
-
     if (!currentData) return;
     const teacherCardOverlay = document.querySelector(".teacherCardOverlay")
     loadAllTeacherCards(currentData, teacherCardOverlay)
 
     const teacherCards = teacherCardOverlay.querySelectorAll(".teacherCard:not(#teacherCard-template)")
 
-  setUpDragAndDrop(teacherCards)
+    setUpDragAndDrop(teacherCards)
 
     funcCheckList.push(function(element, posX, posY, dropOffZone) {
-        if (dropOffZone !== teacherCardOverlay) return false;
-        if (element.parentElement === teacherCardOverlay) return true;
+      if (dropOffZone !== teacherCardOverlay) return false;
+      if (element.parentElement === teacherCardOverlay) return true;
 
-        const elementId = element.id
+      const elementId = element.id
 
-        const teacherData = getTeacherData()[elementId];
+      const teacherData = getTeacherData()[elementId];
       console.log("teacherData: ", teacherData)
 
-        element.remove();
-        addNewTeacherCard(elementId, teacherData, teacherCardOverlay);
-        return true;
+      
+
+
+
+      const schedClass = [...element.classList].find(c => c.startsWith("schedCell-"));
+            
+      if (schedClass) {
+        const schedId = teacherData.scheduleSlots[schedClass];
+
+        removeSubData(teacherData, "scheduleSlots", schedClass);
+        removeSchedDataEntry(schedId, elementId);
+
+        saveTeacherData();
+        saveSchedData();
+      }
+
+
+
+      element.remove();
+      addNewTeacherCard(elementId, teacherData, teacherCardOverlay);
+      return true;
     });
   
 }
+
+
 
 bindloadTeacherCardOverlay();

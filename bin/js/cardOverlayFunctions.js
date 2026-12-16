@@ -49,6 +49,8 @@ export default {
         console.log(teacherCardOverlay)
         console.log('Sucessfuly deleted Teacher Data')
         return "continue";
+    },
+    teacherCardConflictDetected: function(element, elementMain) {
+        console.log("Schedule conflict detected!")
     }
-    
 }

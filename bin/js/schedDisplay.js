@@ -12,8 +12,44 @@ import {
     deleteAllTeacherData,
     loadTeacherData,
     getTeacherData,
-    saveTeacherData
+    saveTeacherData,
+    removeSubData,
+    addSubData,
+    parseCoordinate,
+    newCoordinate
 } from "/bin/js/teacherCardDataStoring.js";
+
+
+import {
+    loadSchedData,
+    getSchedData,
+    saveSchedData,
+    nCol,
+    nRow,
+    startingTime,
+    endingTime,
+    minuteInterval,
+    dayID,
+    minToMilTime,
+    digitToMilTimeStr,
+    milToCivTime,
+    generateNewCell,
+    newDataNewCell,
+    generateSched,
+    addSchedDataEntry,
+    removeSchedDataEntry,
+    loadSchedOnDisplay,
+    clearSchedOnDisplay,
+    currentSchedId
+} from "/bin/js/schedDataStoring.js"
+
+
+
+
+
+
+
+
 
 import {
     funcCheckList,
@@ -21,77 +57,6 @@ import {
 } from '/bin/js/dragAndDropSystem.js';
 
 
-const nCol = 6;
-const nRow = 21;
-
-const startingTime = 730;
-const endingTime = 1700;
-
-const minuteInterval = 30;
-
-const dayID = ["Mon", "Tue", "Wed", "Thur", "Fri"];
-
-
-function minToMilTime(totalMinutes) {
-    const rounded = Math.round(totalMinutes);
-    const hours = Math.floor(rounded / 60);
-    const mins = rounded % 60;
-
-    return hours * 100 + mins;
-}
-
-function digitToMilTimeStr(milDigit) {
-    let hours = Math.floor(milDigit / 100);
-    let mins = milDigit % 100;
-
-    hours += Math.floor(mins / 60);
-    mins = mins % 60;
-
-    return String(hours).padStart(2, "0") + ":" + String(mins).padStart(2, "0");
-}
-
-function milToCivTime(time) {
-    const [hourStr, min] = time.split(":");
-    const hour24 = Number(hourStr);
-
-    const period = hour24 >= 12 ? "PM" : "AM";
-    const hour12 = hour24 % 12 || 12;
-
-    return String(hour12) + ":" + String(min) + period;
-}
-
-
-function generateNewCell(sched, template, x, x2, y, y2) {
-    const newCell = template.cloneNode(true);
-    sched.append(newCell)
-
-    const xs = x.toString();
-    const x2s = x2.toString();
-    const ys = y.toString();
-    const y2s = y2.toString();
-
-    newCell.style.gridColumn = xs + " / span " + x2s;
-    newCell.style.gridRow = ys + " / span " + y2s;
-
-    newCell.removeAttribute("id");
-    newCell.classList.add("permCell-{"+xs+","+x2s+"}-{"+ys+","+y2s+"}");
-
-    newCell.style.display = "flex";
-    return newCell
-}
-
-function generateSched(sched) {
-    const permCellTemplate = sched.querySelector('#nonMovableCellTemplate');
-
-    for (let x = 2; x < nCol+1; x++) {
-        const newPermCell = generateNewCell(sched, permCellTemplate, x, 1, 1, 1)
-        newPermCell.textContent = dayID[x-2];
-    }
-    for (let y = 2; y < nRow+1; y++) {
-        const newPermCell = generateNewCell(sched, permCellTemplate, 1, 1, y, 1)
-        newPermCell.textContent = milToCivTime(digitToMilTimeStr(startingTime + minToMilTime(minuteInterval*(y-2))))
-    }
-}
 
 
 
@@ -119,13 +84,28 @@ async function loadSchedOverlay() {
   }
 }
 
+
+const schedID_TEST = "sched1"; // temporary
+
 async function bindloadSchedOverlay() {
     const scheduleOverlay = await loadSchedOverlay();
 
+    const loadedSchedData = await loadSchedData();
+
+    console.log("LOADED: ", loadedSchedData)
+
+    const [schedId, schedList] = Object.entries(loadedSchedData)[0] || [];
+
     generateSched(scheduleOverlay)
+    loadSchedOnDisplay(scheduleOverlay, schedId)
+
+
 
     funcCheckList.push(function(element, posX, posY, dropOffZone) {
         if (dropOffZone !== scheduleOverlay) return false;
+
+        const elementId = element.id;
+
 
         const rect = scheduleOverlay.getBoundingClientRect();
         const localX = posX - rect.left;
@@ -137,10 +117,33 @@ async function bindloadSchedOverlay() {
         const snapX = Math.max(2, Math.min(colIndex, nCol));
         const snapY = Math.max(2, Math.min(rowIndex, nRow));
 
-        const cardCellTemplate = scheduleOverlay.querySelector("#cardCellTemplate");
-        const newTeacherCell = generateNewCell(scheduleOverlay, cardCellTemplate, snapX, 1, snapY, 1);
+        const teacherDatas = getTeacherData();
+        const teacherData = teacherDatas[elementId];
 
-        const elementId = element.id
+
+
+        const schedClass = [...element.classList].find(c => c.startsWith("schedCell-"));
+        if (schedClass) {
+            removeSubData(teacherData, "scheduleSlots", schedClass)
+            removeSchedDataEntry(schedID_TEST, elementId);
+        }
+        
+
+
+
+
+        console.log("teacher DATA: ", teacherData)
+
+        const cardCellTemplate = scheduleOverlay.querySelector("#cardCellTemplate");
+        const newTeacherCell = newDataNewCell(scheduleOverlay, cardCellTemplate, snapX, 1, snapY, 1, teacherData, schedID_TEST, elementId);
+
+
+        if (!newTeacherCell) {
+            console.log("unableCuzSubDataExist or newTeacherCell doesn't exist!!!!!!!!!!!!!!!!!!!!")
+            return true;
+        }
+
+        console.log("teacher DATA 2 TEST: ", teacherDatas[elementId])
 
         element.remove();
 
@@ -151,6 +154,8 @@ async function bindloadSchedOverlay() {
         newTeacherCell.style.touchAction = "none";
 
         connectDraggingDetection(newTeacherCell);
+        saveTeacherData();
+        saveSchedData();
         return true;
     });
 }

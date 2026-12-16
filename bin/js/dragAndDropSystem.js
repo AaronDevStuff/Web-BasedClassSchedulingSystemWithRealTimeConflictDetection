@@ -31,9 +31,9 @@ export function checkValidDrop(element) {
             zoneBoundingBox.bottom > elementCenterY
         ) {
             return dropOffZone;
-        } else {
+        } /*else {
             console.log("DOESN'T FIT", element)
-        }
+        }*/
     }
 
     return null;
@@ -52,7 +52,7 @@ function signalIfProperSetup() {
 
 // delete newTeacherCard.dataset.hasDragPointerDown; If ever something is unable to be dragged, the issue is that maybe something has DragPointerDown even though no listener is active.
 export function connectDraggingDetection(element) {
-    console.log("Attaching drag to:", element, "Already attached?", element.dataset.hasDragPointerDown);
+    //console.log("Attaching drag to:", element, "Already attached?", element.dataset.hasDragPointerDown);
     if (element.dataset.hasDragPointerDown) return;
 
     element.addEventListener("pointerdown", (e) => {

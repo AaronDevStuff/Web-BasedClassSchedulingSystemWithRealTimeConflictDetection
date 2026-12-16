@@ -5,6 +5,12 @@
         },
         "recomendations": {
              "rec_1": "Test Rec 1"
+        },
+
+        "scheduleSlots": {
+            "coordsID": "hi"
         }
+
+
     }
 }
