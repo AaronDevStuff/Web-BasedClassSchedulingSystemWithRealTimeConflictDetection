@@ -1,3 +1,7 @@
+import {
+    connectDraggingDetection
+} from '/bin/js/dragAndDropSystem.js';
+
 import { loadData, saveData } from "/bin/js/dataStorage.js";
 
 let currentData
@@ -58,10 +62,6 @@ export function addTeacherData(id, recomendations) {
 
 
 
-
-
-
-
 export function removeTeacherCard(id, container) {
     const teacherCard = container.querySelector("#" + id);
     if (!teacherCard) {
@@ -91,6 +91,8 @@ export function addNewTeacherCard(id, data, container) {
     
     container.append(newTeacherCard);
     newTeacherCard.style.display = "flex";
+    newTeacherCard.style.userSelect = "none";
+    newTeacherCard.style.webkitUserSelect = "none";
 
 
     
@@ -110,6 +112,8 @@ export function addNewTeacherCard(id, data, container) {
         newRecomendationCard.style.display = "flex";
     })
 
+    // delete newTeacherCard.dataset.hasDragPointerDown; If ever something is unable to be dragged, the issue is that maybe something has DragPointerDown even though no listener is active.
+    connectDraggingDetection(newTeacherCard);
     return newTeacherCard;
 }
 
@@ -131,9 +135,7 @@ export function loadAllTeacherCards(teacherDatas, container) {
 }
 
 export function deleteAllTeacherData(container) {
-    console.log("ENTRY: ", currentData)
     Object.entries(currentData).forEach(([id, data]) => {
-        console.log("AEAEAE:: ", id, data)
         removeTeacherCardData(id, container)
     })
 }

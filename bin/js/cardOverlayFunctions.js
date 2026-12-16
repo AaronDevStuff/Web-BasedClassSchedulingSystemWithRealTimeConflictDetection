@@ -27,7 +27,7 @@ export default {
             firstLoadAddTeacher = true;
             loadTeacherData()
         };*/
-const teacherCardOverlay = document.querySelector(".teacherCardOverlay")
+        const teacherCardOverlay = document.querySelector(".teacherCardOverlay")
         
 
         let recomandationArr = [] // testing purpose

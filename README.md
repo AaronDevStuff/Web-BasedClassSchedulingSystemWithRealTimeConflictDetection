@@ -6,8 +6,14 @@ To be placed
 ## Changelogs:
 
 
-### Version 1.01.1
+### Version 1.01.2
+pending...
 
+### Version 1.01.1
+added schedulebox
+added generated time rows and day columns
+added drag and drop feature
+added grid snapping when drag and drop inside schedule box
 
 ### Version 1.01.0
 

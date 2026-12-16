@@ -1,4 +1,10 @@
 import {
+  setUpDragAndDrop,
+  funcCheckList
+} from '/bin/js/dragAndDropSystem.js';
+
+
+import {
     removeTeacherData,
     addTeacherData,
     removeTeacherCardData,
@@ -52,6 +58,25 @@ async function bindloadTeacherCardOverlay() {
     if (!currentData) return;
     const teacherCardOverlay = document.querySelector(".teacherCardOverlay")
     loadAllTeacherCards(currentData, teacherCardOverlay)
+
+    const teacherCards = teacherCardOverlay.querySelectorAll(".teacherCard:not(#teacherCard-template)")
+
+  setUpDragAndDrop(teacherCards)
+
+    funcCheckList.push(function(element, posX, posY, dropOffZone) {
+        if (dropOffZone !== teacherCardOverlay) return false;
+        if (element.parentElement === teacherCardOverlay) return true;
+
+        const elementId = element.id
+
+        const teacherData = getTeacherData()[elementId];
+      console.log("teacherData: ", teacherData)
+
+        element.remove();
+        addNewTeacherCard(elementId, teacherData, teacherCardOverlay);
+        return true;
+    });
+  
 }
 
 bindloadTeacherCardOverlay();

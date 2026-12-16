@@ -1,3 +1,26 @@
+import {
+    extractNameFromId,
+    convertNameToId,
+    cleanStr,
+    removeTeacherData,
+    addTeacherData,
+    removeTeacherCard,
+    addNewTeacherCard,
+    removeTeacherCardData,
+    addTeacherCardData,
+    loadAllTeacherCards,
+    deleteAllTeacherData,
+    loadTeacherData,
+    getTeacherData,
+    saveTeacherData
+} from "/bin/js/teacherCardDataStoring.js";
+
+import {
+    funcCheckList,
+    connectDraggingDetection
+} from '/bin/js/dragAndDropSystem.js';
+
+
 const nCol = 6;
 const nRow = 21;
 
@@ -100,6 +123,37 @@ async function bindloadSchedOverlay() {
     const scheduleOverlay = await loadSchedOverlay();
 
     generateSched(scheduleOverlay)
+
+    funcCheckList.push(function(element, posX, posY, dropOffZone) {
+        if (dropOffZone !== scheduleOverlay) return false;
+
+        const rect = scheduleOverlay.getBoundingClientRect();
+        const localX = posX - rect.left;
+        const localY = posY - rect.top;
+
+        const colIndex = Math.floor((localX / rect.width) * nCol) + 1;
+        const rowIndex = Math.floor((localY / rect.height) * nRow) + 1;
+
+        const snapX = Math.max(2, Math.min(colIndex, nCol));
+        const snapY = Math.max(2, Math.min(rowIndex, nRow));
+
+        const cardCellTemplate = scheduleOverlay.querySelector("#cardCellTemplate");
+        const newTeacherCell = generateNewCell(scheduleOverlay, cardCellTemplate, snapX, 1, snapY, 1);
+
+        const elementId = element.id
+
+        element.remove();
+
+        newTeacherCell.id = elementId;
+        newTeacherCell.textContent = convertNameToId(extractNameFromId(elementId, "-"), " ");
+        newTeacherCell.style.pointerEvents = "auto";
+        newTeacherCell.style.userSelect = "none";
+        newTeacherCell.style.touchAction = "none";
+
+        connectDraggingDetection(newTeacherCell);
+        return true;
+    });
 }
+
 
 bindloadSchedOverlay();
