@@ -7,7 +7,15 @@ To be placed
 
 
 ### Version 1.01.2
-pending...
+added saving and loading for schedules
+added switching to different schedules
+added schedule conflict detection and temporary connection using card notif overlays
+added the permenant card so when dragging and dropping it doesn't require reloading the page
+
+fixed overflowing issue when side panel cannot be scrolled
+fixed drag and drop sometimes breaking when discarding the card
+
+probably the last version before branching to Version 1.02.0
 
 ### Version 1.01.1
 added schedulebox
