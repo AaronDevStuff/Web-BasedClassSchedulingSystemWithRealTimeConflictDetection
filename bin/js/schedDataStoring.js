@@ -2,10 +2,14 @@ import {
     newCoordinate, 
     parseCoordinate, 
     removeSubData,
-    addSubData
+    addSubData,
+    extractNameFromId,
+    convertNameToId
 } from "/bin/js/teacherCardDataStoring.js";
 
 import { loadData, saveData } from "/bin/js/dataStorage.js";
+
+import { connectDraggingDetection } from "/bin/js/dragAndDropSystem.js";
 
 
 const schedSubKey = "SCHED_SUBKEY"
@@ -25,6 +29,18 @@ export function getSchedData() {
 export function saveSchedData() {
     saveData(currentSchedData, schedSubKey);
 }
+
+export function deleteAllSchedData() {
+    if (!currentSchedData) return;
+
+    if (currentSchedId && currentSchedData[currentSchedId]) {
+        currentSchedData[currentSchedId] = [];
+    } else {
+        currentSchedData = {};
+    }
+}
+
+
 
 
 
@@ -112,6 +128,42 @@ export function newDataNewCell(sched, template, x, x2, y, y2, data, schedId, tea
     return generateNewCell(sched, template, x, x2, y, y2);
 }
 
+
+
+export function clearSchedOnDisplay(container) {
+    if (!container) return;
+
+    container
+        .querySelectorAll(".cardCell:not(#cardCellTemplate)")
+        .forEach((cell) => cell.remove());
+}
+
+
+export function switchSchedule(container, newSchedId, teacherDatas) {
+    if (!currentSchedData) {
+        console.log("Schedule data not loaded yet.");
+        return;
+    }
+
+    console.log("CURRENT SCHED DATA: ", currentSchedData)
+    console.log("CURRENT SCHED ID AND DATA: ", newSchedId, currentSchedData[newSchedId])
+
+    if (!currentSchedData[newSchedId]) {
+        currentSchedData[newSchedId] = [];
+    }
+
+    currentSchedId = newSchedId;
+
+    clearSchedOnDisplay(container);
+    loadSchedOnDisplay(container, newSchedId, teacherDatas);
+}
+
+
+
+
+
+
+
 export function generateSched(sched) {
     const permCellTemplate = sched.querySelector('#nonMovableCellTemplate');
 
@@ -132,10 +184,6 @@ export function generateSched(sched) {
 
 
 
-
-
-
-
 export function addSchedDataEntry(schedId, teacherId) {
     const schedTarget = currentSchedData[schedId];
 
@@ -146,6 +194,19 @@ export function addSchedDataEntry(schedId, teacherId) {
         currentSchedData[schedId] = [teacherId];
     }
 }
+
+
+
+export function checkIfTheresRemainingSchedDataEntry(schedId, teacherData) {
+  const teacherSchedSlots = teacherData?.["scheduleSlots"];
+  if (!teacherSchedSlots) return false;
+
+  return Object.entries(teacherSchedSlots).some(([coords, sched]) => {
+    return sched === schedId;
+  });
+}
+
+
 
 export function removeSchedDataEntry(schedId, teacherId) {
     const schedTarget = currentSchedData[schedId];
@@ -158,31 +219,60 @@ export function removeSchedDataEntry(schedId, teacherId) {
     schedTarget.splice(findTeacherIdIndex, 1);
 }
 
-export function loadSchedOnDisplay(container, schedId, datas) { // important here
+export function loadSchedOnDisplay(container, schedId, teacherDatas) {
+    if (!currentSchedData) {
+        console.log("Unable to load as data doesn't exist.")
+        return;
+    };
+
     const currentSched = currentSchedData[schedId];
-    if (!Array.isArray(currentSched)) return;
+    if (!currentSched) {
+        console.log("Sched ID doesn't exist in data")
+        return;
+    }
 
-    const cardCellTemplate = container.querySelector("#cardCellTemplate");
+     const cardCellTemplate = container.querySelector("#cardCellTemplate");
 
-    Object.entries(sharedCoordsData).forEach(([coordinateId, dataSchedId]) => {
-        if (dataSchedId !== schedId) return;
-
-        const coordinates = parseCoordinate(coordinateId);
-        if (!coordinates) return;
-
-        const newTeacherCell = generateNewCell(
-            container,
-            cardCellTemplate,
-            coordinates[0],
-            coordinates[1],
-            coordinates[2],
-            coordinates[3]
-        );
-
-    });
-}
+    if (!Array.isArray(currentSched)) {
+        console.log("Expected an array, got:", typeof currentSched);
+        return;
+    }
 
 
-export function clearSchedOnDisplay(container) {
+    currentSched.forEach((teacherId) => {
+        const teacherData = teacherDatas[teacherId];
+        if (!teacherData) return;
+        if (!teacherData["scheduleSlots"]) return;
+
+        console.log("SCHED ID::: ", schedId)
+
+        Object.entries(teacherData["scheduleSlots"]).forEach(([coordinateId, teacherSchedId]) => {
+            if (teacherSchedId !== schedId) return;
+            
+
+            const coordinates = parseCoordinate(coordinateId);
+            if (!coordinates) return;
+
+            const newTeacherCell = generateNewCell(
+                container,
+                cardCellTemplate,
+                coordinates.xs,
+                coordinates.x2s,
+                coordinates.ys,
+                coordinates.y2s
+            );
+
+
+            newTeacherCell.id = teacherId;
+            newTeacherCell.textContent = convertNameToId(extractNameFromId(teacherId, "-"), " ");
+            newTeacherCell.style.pointerEvents = "auto";
+            newTeacherCell.style.userSelect = "none";
+            newTeacherCell.style.touchAction = "none";
+
+            connectDraggingDetection(newTeacherCell);
+
+        })
+        
+    })
 
 }

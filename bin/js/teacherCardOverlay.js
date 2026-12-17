@@ -7,7 +7,8 @@ import {
 import {
   removeSchedDataEntry,
   saveSchedData,
-  currentSchedId
+  currentSchedId,
+  checkIfTheresRemainingSchedDataEntry
 } from '/bin/js/schedDataStoring.js';
 
 
@@ -73,37 +74,45 @@ async function bindloadTeacherCardOverlay() {
     setUpDragAndDrop(teacherCards)
 
     funcCheckList.push(function(element, posX, posY, dropOffZone) {
+
+      console.log("--- DROP DEBUG ---");
+      console.log("Dropped element:", element);
+      console.log("element.id:", JSON.stringify(element.id));
+      console.log("element.classList:", [...element.classList]);
+      console.log("element.parentElement:", element.parentElement);
+      console.log("dropOffZone:", dropOffZone);
+      console.log("Matches teacherCardOverlay?:", dropOffZone === teacherCardOverlay);
+
+
       if (dropOffZone !== teacherCardOverlay) return false;
       if (element.parentElement === teacherCardOverlay) return true;
 
-      const elementId = element.id
-
+      const elementId = element.id;
       const teacherData = getTeacherData()[elementId];
-      console.log("teacherData: ", teacherData)
-
-      
-
-
+      if (!teacherData) return false;
 
       const schedClass = [...element.classList].find(c => c.startsWith("schedCell-"));
-            
       if (schedClass) {
-        const schedId = teacherData.scheduleSlots[schedClass];
+          const schedId = teacherData.scheduleSlots[schedClass];
+          removeSubData(teacherData, "scheduleSlots", schedClass);
 
-        removeSubData(teacherData, "scheduleSlots", schedClass);
-        removeSchedDataEntry(schedId, elementId);
+          if (!checkIfTheresRemainingSchedDataEntry(schedId, teacherData)) {
+            removeSchedDataEntry(schedId, elementId);
+          }
 
-        saveTeacherData();
-        saveSchedData();
+          saveTeacherData();
+          saveSchedData();
       }
 
-
-
       element.remove();
-      addNewTeacherCard(elementId, teacherData, teacherCardOverlay);
+
+      const existingCard = teacherCardOverlay.querySelector(`.teacherCard#${CSS.escape(elementId)}`);
+      if (!existingCard) {
+          addNewTeacherCard(elementId, teacherData, teacherCardOverlay);
+      }
+
       return true;
-    });
-  
+  });
 }
 
 

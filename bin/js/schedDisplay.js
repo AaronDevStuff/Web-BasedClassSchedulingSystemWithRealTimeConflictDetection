@@ -40,7 +40,8 @@ import {
     removeSchedDataEntry,
     loadSchedOnDisplay,
     clearSchedOnDisplay,
-    currentSchedId
+    currentSchedId,
+    switchSchedule
 } from "/bin/js/schedDataStoring.js"
 
 
@@ -85,19 +86,21 @@ async function loadSchedOverlay() {
 }
 
 
-const schedID_TEST = "sched1"; // temporary
-
 async function bindloadSchedOverlay() {
     const scheduleOverlay = await loadSchedOverlay();
-
     const loadedSchedData = await loadSchedData();
+    const teacherDatas = await loadTeacherData();
 
     console.log("LOADED: ", loadedSchedData)
 
-    const [schedId, schedList] = Object.entries(loadedSchedData)[0] || [];
 
-    generateSched(scheduleOverlay)
-    loadSchedOnDisplay(scheduleOverlay, schedId)
+    const [firstSchedId] = Object.entries(loadedSchedData)[0] || [];
+    const initialSchedId = firstSchedId;
+
+    const teacherDatasSetUp = getTeacherData();
+
+    generateSched(scheduleOverlay);
+    switchSchedule(scheduleOverlay, initialSchedId, teacherDatasSetUp);
 
 
 
@@ -121,21 +124,22 @@ async function bindloadSchedOverlay() {
         const teacherData = teacherDatas[elementId];
 
 
+        const activeSchedId = currentSchedId || initialSchedId;
 
         const schedClass = [...element.classList].find(c => c.startsWith("schedCell-"));
         if (schedClass) {
-            removeSubData(teacherData, "scheduleSlots", schedClass)
-            removeSchedDataEntry(schedID_TEST, elementId);
+            removeSubData(teacherData, "scheduleSlots", schedClass);
+            removeSchedDataEntry(activeSchedId, elementId);
         }
-        
 
 
 
+        console.log("teacher DATA: ", teacherData);
 
-        console.log("teacher DATA: ", teacherData)
+
 
         const cardCellTemplate = scheduleOverlay.querySelector("#cardCellTemplate");
-        const newTeacherCell = newDataNewCell(scheduleOverlay, cardCellTemplate, snapX, 1, snapY, 1, teacherData, schedID_TEST, elementId);
+        const newTeacherCell = newDataNewCell(scheduleOverlay, cardCellTemplate, snapX, 1, snapY, 1, teacherData, activeSchedId, elementId);
 
 
         if (!newTeacherCell) {
@@ -145,7 +149,9 @@ async function bindloadSchedOverlay() {
 
         console.log("teacher DATA 2 TEST: ", teacherDatas[elementId])
 
-        element.remove();
+        if (element.parentElement === scheduleOverlay) {
+            element.remove();
+        }
 
         newTeacherCell.id = elementId;
         newTeacherCell.textContent = convertNameToId(extractNameFromId(elementId, "-"), " ");

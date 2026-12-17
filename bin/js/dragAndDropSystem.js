@@ -1,5 +1,6 @@
 let dragging = false
 let activeElement = null
+let dragGhost = null
 let activeElementLastCellX = 0
 let activeElementLastCellX2 = 0
 let activeElementLastCellY = 0
@@ -11,7 +12,6 @@ let firstMouseY = 0
 let detectIfBeingHeld_Enabled = false;
 let detectIfMouseMoved_Enabled = false;
 let detectIfNoLongerHolding_Enabled = false;
-
 
 export let funcCheckList = []
 
@@ -31,24 +31,19 @@ export function checkValidDrop(element) {
             zoneBoundingBox.bottom > elementCenterY
         ) {
             return dropOffZone;
-        } /*else {
-            console.log("DOESN'T FIT", element)
-        }*/
+        }
     }
 
     return null;
 }
 
-
 function signalIfProperSetup() {
-
     if (detectIfBeingHeld_Enabled === false) return false;
     if (detectIfMouseMoved_Enabled === false) return false;
     if (detectIfNoLongerHolding_Enabled === false) return false;
 
     return true
 }
-
 
 // delete newTeacherCard.dataset.hasDragPointerDown; If ever something is unable to be dragged, the issue is that maybe something has DragPointerDown even though no listener is active.
 export function connectDraggingDetection(element) {
@@ -63,10 +58,25 @@ export function connectDraggingDetection(element) {
         dragging = true;
         firstMouseX = e.clientX;
         firstMouseY = e.clientY;
+
+        // Clone onto document.body so overflow clipping never cuts off the dragged card
+        const rect = element.getBoundingClientRect();
+        dragGhost = element.cloneNode(true);
+        dragGhost.removeAttribute("id");
+        dragGhost.style.position = "fixed";
+        dragGhost.style.left = `${rect.left}px`;
+        dragGhost.style.top = `${rect.top}px`;
+        dragGhost.style.width = `${rect.width}px`;
+        dragGhost.style.height = `${rect.height}px`;
+        dragGhost.style.margin = "0";
+        dragGhost.style.zIndex = "9999";
+        dragGhost.style.pointerEvents = "none";
+        document.body.appendChild(dragGhost);
+
+        activeElement.style.opacity = "0";
     });
     element.dataset.hasDragPointerDown = 'true';
 }
-
 
 export function detectIfBeingHeld(classNames) {
     detectIfBeingHeld_Enabled = true;
@@ -75,10 +85,6 @@ export function detectIfBeingHeld(classNames) {
         connectDraggingDetection(element)
     });
 }
-
-
-
-
 
 export function detectIfMouseMoved() {
     detectIfMouseMoved_Enabled = true;
@@ -93,11 +99,10 @@ export function detectIfMouseMoved() {
         firstMouseX = e.clientX
         firstMouseY = e.clientY
 
-        activeElement._x = (activeElement._x | 0) + mouseDX
-        activeElement._y = (activeElement._y | 0) + mouseDY
+        dragGhost._x = (dragGhost._x | 0) + mouseDX
+        dragGhost._y = (dragGhost._y | 0) + mouseDY
 
-
-        activeElement.style.transform = "translate("+activeElement._x+"px, "+activeElement._y+"px)"
+        dragGhost.style.transform = "translate("+dragGhost._x+"px, "+dragGhost._y+"px)"
     })
 }
 
@@ -109,27 +114,28 @@ export function detectIfNoLongerHolding() {
         if (!dragging) return;
 
         activeElement.removeAttribute("dragging")
-        const rect = activeElement.getBoundingClientRect();
+        const rect = dragGhost.getBoundingClientRect();
         const centerX = (rect.left + rect.right) / 2;
         const centerY = (rect.top + rect.bottom) / 2;
 
-        const dropOffZone = checkValidDrop(activeElement);
+        const dropOffZone = checkValidDrop(dragGhost);
         let dontAppend = false;
 
+        dragGhost.remove();
+        dragGhost = null;
+        activeElement.style.opacity = "";
+
         if (dropOffZone) {
-            funcCheckList.forEach((func,index) => {
+            funcCheckList.forEach((func) => {
                 if (func(activeElement, centerX, centerY, dropOffZone)) {
-                    dontAppend = true
+                    dontAppend = true;
                 }
-
-            })
-
+            });
 
             if (!dontAppend) {
-                dropOffZone.append(activeElement)
+                dropOffZone.append(activeElement);
             }
         }
-
 
         activeElement.style.transform = ''
         activeElement._x = 0
@@ -139,9 +145,6 @@ export function detectIfNoLongerHolding() {
         dragging = false
     })
 }
-
-
-
 
 export function setUpDragAndDrop(classNames) {
     if (signalIfProperSetup()) return;

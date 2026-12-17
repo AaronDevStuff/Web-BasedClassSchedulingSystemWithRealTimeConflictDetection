@@ -64,6 +64,40 @@
         }
     },
 
+    "SwitchSchedData": {
+        "titlebarTitle": "Switch Schedule",
+        "title": "Switch or create a schedule?",
+        "content": "Enter the Schedule ID you want to load. If it doesn't exist yet, a new blank schedule will be created.",
+
+        "hasTextAreaAndTextPlaceholder": "Schedule ID Here",
+
+        "options": {
+            "btn1": {
+                "type": "button",
+                "text": "Cancel",
+                "dataAction": "close",
+
+                "func": "close",
+                "listener": "click"
+            },
+            "btn2": {
+                "type": "button",
+                "text": "Switch",
+                "dataAction": "switch",
+                "func": "SwitchSchedData",
+                "listener": "click"
+            }
+        }
+    },
+
+
+
+
+
+
+
+
+
 "Test1": {
     "titlebarTitle": "Test1",
     "title": "This is a debug",

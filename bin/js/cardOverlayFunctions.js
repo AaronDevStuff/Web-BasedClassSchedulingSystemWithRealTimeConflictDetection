@@ -12,45 +12,73 @@ import {
     deleteAllTeacherData
 } from '/bin/js/teacherCardDataStoring.js';
 
-//let firstLoadAddTeacher = false;
+import {
+    deleteAllSchedData,
+    saveSchedData,
+    switchSchedule
+} from '/bin/js/schedDataStoring.js';
+
 export default {
     addTeacher: function(element, elementMain) {
         const textAreaContent = elementMain.querySelector('.cardO-textAreaContent');
         if (!textAreaContent) return "textAreaContent doesn't exist";
         if (textAreaContent.value === '') return "text has no value. Invalid";
 
-        let contentInfo = textAreaContent.value.trim()
+        let contentInfo = textAreaContent.value.trim();
         contentInfo = cleanStr(contentInfo.toUpperCase(), " ");
-        let teacherId = convertNameToId(extractNameFromId(contentInfo, " "), "-")
+        let teacherId = convertNameToId(extractNameFromId(contentInfo, " "), "-");
 
-        /*if (firstLoadAddTeacher === false) {
-            firstLoadAddTeacher = true;
-            loadTeacherData()
-        };*/
-        const teacherCardOverlay = document.querySelector(".teacherCardOverlay")
-        
+        const teacherCardOverlay = document.querySelector(".teacherCardOverlay");
 
-        let recomandationArr = [] // testing purpose
-        addTeacherCardData(teacherId, recomandationArr, teacherCardOverlay)
+        let recomandationArr = []; // testing purpose
+        addTeacherCardData(teacherId, recomandationArr, teacherCardOverlay);
         saveTeacherData();
 
-
-        console.log(teacherId, 'Teacher ' + contentInfo + ' has been added to the database.')
+        console.log(teacherId, 'Teacher ' + contentInfo + ' has been added to the database.');
         return "continue";
     },
-    DelTeacherData: function(element, elementMain) {
-        const teacherCardOverlay = document.querySelector(".teacherCardOverlay")
-        
-        console.log("----------------------------")
-        deleteAllTeacherData(teacherCardOverlay)
-        console.log("----------------------------")
-        saveTeacherData();
+    
+    
+    SwitchSchedData: function(element, elementMain) {
+        const textAreaContent = elementMain.querySelector('.cardO-textAreaContent');
+        if (!textAreaContent) return "textAreaContent doesn't exist";
+        if (textAreaContent.value === '') return "text has no value. Invalid";
 
-        console.log(teacherCardOverlay)
-        console.log('Sucessfuly deleted Teacher Data')
+        let contentInfo = textAreaContent.value.trim();
+        contentInfo = cleanStr(contentInfo.toUpperCase(), " ");
+        let schedId = contentInfo.replace(/\s+/g, "-");
+
+        const scheduleOverlay = document.querySelector(".scheduleOverlay");
+        if (!scheduleOverlay) return "scheduleOverlay doesn't exist";
+
+        scheduleOverlay.id = "schedule-" + schedId;
+
+        const teacherDatas = getTeacherData();
+        switchSchedule(scheduleOverlay, schedId, teacherDatas);
+        saveSchedData();
+
+        console.log(schedId, 'Switched to schedule ' + contentInfo);
+        return "continue";
+    },
+
+
+
+
+    DelTeacherData: function(element, elementMain) {
+        const teacherCardOverlay = document.querySelector(".teacherCardOverlay");
+        
+        console.log("----------------------------");
+        deleteAllTeacherData(teacherCardOverlay);
+        deleteAllSchedData();
+        console.log("----------------------------");
+        saveTeacherData();
+        saveSchedData();
+
+        console.log(teacherCardOverlay);
+        console.log('Successfully deleted Teacher & Active Schedule Data');
         return "continue";
     },
     teacherCardConflictDetected: function(element, elementMain) {
-        console.log("Schedule conflict detected!")
+        console.log("Schedule conflict detected!");
     }
 }
